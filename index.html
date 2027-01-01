@@ -49,8 +49,8 @@ function show(v){view=v;[...$('#tabs').children].forEach(b=>b.setAttribute('aria
 for(const v in V){const b=document.createElement('button');b.textContent=v;b.onclick=()=>show(v);$('#tabs').append(b)}
 function fit(c){const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!=(w*d|0)){c.width=w*d;c.height=h*d}c.getContext('2d').setTransform(d,0,0,d,0,0);return[w,h]}
 function proj(x,y,z,w,h){const X=x*Math.cos(ry)-z*Math.sin(ry),Z=x*Math.sin(ry)+z*Math.cos(ry),Y=y*Math.cos(rx)+Z*Math.sin(rx),D=Z*Math.cos(rx)-y*Math.sin(rx),s=3/(3+D),u=Math.min(w,h*1.3)*.38;return{x:w/2+X*u*s,y:h/2+Y*u*s,s,D}}
-function dot(p,r,c,glow){g.beginPath();g.arc(p.x,p.y,r*p.s,0,TAU);g.fillStyle=c;g.shadowColor=c;g.shadowBlur=glow;g.fill();g.shadowBlur=0}
-const stars=Array.from({length:150},()=>[Math.random()*4-2,Math.random()*4-2,Math.random()*4-2]);
+function dot(p,r,c,glow){if(p.s<=0)return;g.beginPath();g.arc(p.x,p.y,r*p.s,0,TAU);g.fillStyle=c;g.shadowColor=c;g.shadowBlur=glow;g.fill();g.shadowBlur=0}
+const stars=Array.from({length:150},()=>[Math.random()*3-1.5,Math.random()*3-1.5,Math.random()*3-1.5]);
 function draw(){const[w,h]=fit(sky),L=V[view];g.clearRect(0,0,w,h);
 if(!drag&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ry+=.0015;
 stars.forEach(s=>dot(proj(...s,w,h),1,'#8fa0d8',0));
