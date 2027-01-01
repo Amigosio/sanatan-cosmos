@@ -35,6 +35,7 @@ table{border-collapse:collapse;margin:10px 0}td,th{border-bottom:1px solid #f2b8
 </style></head><body>
 <div id="intro"><img src="virat.jpg" alt="Vishnu's Virat Swaroop revealed to Arjuna"><button id="go">Let the journey begin</button></div>
 <canvas id="hole"></canvas>
+<audio id="theme" src="theme.mp3" preload="auto"></audio>
 <header><a href="#calendar">Vedic calendar</a><a href="#avatars">Vishnu Avatar</a></header>
 <main id="calendar">
 <h1>Kaal Chakra, the wheel of time</h1>
@@ -100,4 +101,5 @@ document.querySelectorAll('#cards button').forEach(b=>b.onclick=()=>{$('#body').
 dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
 function route(){const p=location.hash=='#avatars'?'avatars':'calendar';document.querySelectorAll('main').forEach(m=>m.hidden=m.id!=p);document.querySelectorAll('header a').forEach(a=>a.hash=='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));dlg.close();scrollTo(0,0)}
 onhashchange=route;route();
+$('#go').addEventListener('click',()=>$('#theme').play().catch(()=>{}));
 </script></body></html>
