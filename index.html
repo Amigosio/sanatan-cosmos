@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanatan Cosmos: the Hindu calendar in 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--void:#070b24;--gold:#f2b84b;--saffron:#ee6c2d;--pearl:#e8edff;--blue:#3f6fe0}
+*{box-sizing:border-box;margin:0}body{background:var(--void);color:var(--pearl);font:300 17px/1.6 Mukta,sans-serif}
+h1,h2{font-family:'Rozha One',serif;font-weight:400;color:var(--gold);line-height:1.15}
+button{font:500 16px Mukta,sans-serif;cursor:pointer;color:var(--pearl);background:none;border:1px solid var(--gold);border-radius:30px;padding:8px 20px}
+button:focus-visible{outline:3px solid var(--blue)}button[aria-pressed=true],#go{background:linear-gradient(90deg,var(--gold),var(--saffron));color:var(--void)}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;background:var(--void);z-index:2}
+#intro img{max-height:78vh;max-width:100%;border-radius:200px 200px 12px 12px;box-shadow:0 0 70px #f2b84b88;animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 120px #ee6c2dbb}}
+#go{font-size:19px;padding:12px 34px}
+#hole{position:fixed;inset:0;width:100%;height:100%;z-index:3;display:none}
+main{max-width:1100px;margin:auto;padding:28px 16px}h1{font-size:clamp(34px,6vw,60px)}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.stage{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:center}
+#sky{width:100%;height:520px;touch-action:none;cursor:grab;background:radial-gradient(#1b2766,#070b24 70%)}
+#info{border-top:3px solid var(--gold);padding-top:12px}
+section{margin-top:36px;max-width:70ch}h2{font-size:28px;margin-bottom:8px}
+@media(max-width:750px){.stage{grid-template-columns:1fr}#sky{height:400px}}
+@media(prefers-reduced-motion:reduce){#intro img{animation:none}}
+</style></head><body>
+<div id="intro"><img src="virat.jpg" alt="Vishnu's Virat Swaroop revealed to Arjuna"><button id="go">Let the journey begin</button></div>
+<canvas id="hole"></canvas>
+<main>
+<h1>Kaal Chakra, the wheel of time</h1>
+<p>See how the Sun, Moon and stars make the Hindu calendar. Drag to turn the model, and tap a point to learn about it.</p>
+<nav id="tabs"></nav>
+<div class="stage"><canvas id="sky" aria-label="Interactive 3D calendar model"></canvas><div id="info" aria-live="polite"></div></div>
+<nav id="picks"></nav>
+<section><h2>Why an extra month appears</h2><p>Twelve lunar months last about 354 days, roughly 11 days less than a solar year. When a lunar month passes without the Sun entering a new zodiac sign, it is named Adhik Maas (extra month). This happens about every 32 or 33 months and keeps festivals near their seasons.</p></section>
+<section><h2>Reading a Panchang</h2><p>A Panchang has five limbs: tithi (lunar day), vara (weekday), nakshatra (the Moon’s star sector), yoga (based on the Sun’s and Moon’s combined positions) and karana (half a tithi).</p></section>
+<section><h2>What science says</h2><p>Positions of the Sun and Moon can be calculated very precisely. The sidereal year, however, slips against the seasons by about one day in 70 years, so the season dates here are approximate and traditional. Month boundaries also differ by region.</p></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),TAU=Math.PI*2;
+const R=[['Vasanta (spring)','#7ed37a','March to May'],['Grishma (summer)','#ff8a3d','May to July'],['Varsha (monsoon)','#4fa8ff','July to September'],['Sharad (autumn)','#f2d06b','September to November'],['Hemanta (pre-winter)','#b9a4ff','November to January'],['Shishira (late winter)','#dff3ff','January to March']];
+const M=[['Chaitra','Mar–Apr','Ugadi, Gudi Padwa, Ram Navami'],['Vaishakha','Apr–May','Akshaya Tritiya, Buddha Purnima'],['Jyeshtha','May–Jun','Ganga Dussehra'],['Ashadha','Jun–Jul','Rath Yatra, Guru Purnima'],['Shravana','Jul–Aug','Raksha Bandhan'],['Bhadrapada','Aug–Sep','Ganesh Chaturthi'],['Ashwina','Sep–Oct','Navaratri, Dussehra'],['Kartika','Oct–Nov','Diwali (in the full-moon-ending reckoning)'],['Margashirsha','Nov–Dec','Gita Jayanti'],['Pausha','Dec–Jan','A quiet month of worship and charity'],['Magha','Jan–Feb','Vasant Panchami'],['Phalguna','Feb–Mar','Maha Shivaratri (full-moon-ending), Holi']];
+const N='Ashwini,Bharani,Krittika,Rohini,Mrigashira,Ardra,Punarvasu,Pushya,Ashlesha,Magha,Purva Phalguni,Uttara Phalguni,Hasta,Chitra,Swati,Vishakha,Anuradha,Jyeshtha,Mula,Purva Ashadha,Uttara Ashadha,Shravana,Dhanishta,Shatabhisha,Purva Bhadrapada,Uttara Bhadrapada,Revati'.split(',');
+const V={
+'Months and seasons':M.map((m,i)=>({n:m[0],c:R[i>>1][1],t:`<h2>${m[0]}</h2><p>About ${m[1]}</p><p>Season: ${R[i>>1][0]}, ${R[i>>1][2]}</p><p>Festivals: ${m[2]}</p>`})),
+'Moon and tithi':Array.from({length:30},(_,i)=>{const s=i<15,n=i==14?'Purnima':i==29?'Amavasya':'Tithi '+(i%15+1);return{n,c:'#e8edff',k:(1-Math.cos((i+1)*TAU/30))/2,t:`<h2>${n}</h2><p>${s?'Shukla Paksha, waxing Moon':'Krishna Paksha, waning Moon'}</p><p>Ends when the Moon is ${(i+1)*12}° ahead of the Sun. About ${Math.round((1-Math.cos((i+1)*TAU/30))*50)}% of its face is lit then.</p>`}}),
+'Nakshatras':N.map((n,i)=>({n,c:'#f2b84b',t:`<h2>${n}</h2><p>Nakshatra ${i+1} of 27. Each covers 13°20′ of the sky, and the Moon crosses one in about a day.</p>`}))};
+const sky=$('#sky'),g=sky.getContext('2d');let view,sel=0,ry=0,rx=.5,drag=null,moved=0,pts=[];
+function pick(i){sel=i;$('#info').innerHTML=V[view][i].t;[...$('#picks').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j))}
+function show(v){view=v;[...$('#tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==v));$('#picks').replaceChildren(...V[v].map((d,i)=>{const b=document.createElement('button');b.textContent=d.n;b.onclick=()=>pick(i);return b}));pick(0)}
+for(const v in V){const b=document.createElement('button');b.textContent=v;b.onclick=()=>show(v);$('#tabs').append(b)}
+function fit(c){const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!=(w*d|0)){c.width=w*d;c.height=h*d}c.getContext('2d').setTransform(d,0,0,d,0,0);return[w,h]}
+function proj(x,y,z,w,h){const X=x*Math.cos(ry)-z*Math.sin(ry),Z=x*Math.sin(ry)+z*Math.cos(ry),Y=y*Math.cos(rx)+Z*Math.sin(rx),D=Z*Math.cos(rx)-y*Math.sin(rx),s=3/(3+D),u=Math.min(w,h*1.3)*.38;return{x:w/2+X*u*s,y:h/2+Y*u*s,s,D}}
+function dot(p,r,c,glow){g.beginPath();g.arc(p.x,p.y,r*p.s,0,TAU);g.fillStyle=c;g.shadowColor=c;g.shadowBlur=glow;g.fill();g.shadowBlur=0}
+const stars=Array.from({length:150},()=>[Math.random()*4-2,Math.random()*4-2,Math.random()*4-2]);
+function draw(){const[w,h]=fit(sky),L=V[view];g.clearRect(0,0,w,h);
+if(!drag&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ry+=.0015;
+stars.forEach(s=>dot(proj(...s,w,h),1,'#8fa0d8',0));
+for(const r of[1,1.15]){g.beginPath();for(let i=0;i<=90;i++){const a=i/90*TAU,p=proj(Math.cos(a)*r,0,Math.sin(a)*r,w,h);i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)}g.strokeStyle='#f2b84b55';g.stroke()}
+pts=L.map((d,i)=>{const a=i/L.length*TAU;return{...proj(Math.cos(a),0,Math.sin(a),w,h),i,d}});
+const c=proj(0,0,0,w,h),list=[...pts,{...c,core:1}].sort((a,b)=>b.D-a.D);
+for(const p of list){if(p.core){const moon=view=='Moon and tithi';dot(p,36,moon?'#3a4266':'#2f6fd6',30);
+if(moon){const k=L[sel].k,r=36*p.s,dir=sel<15?1:-1;g.save();g.translate(p.x,p.y);g.scale(dir,1);g.beginPath();g.arc(0,0,r,-Math.PI/2,Math.PI/2);g.ellipse(0,0,r*Math.abs(1-2*k),r,0,Math.PI/2,-Math.PI/2,k<.5);g.fillStyle='#fdf6da';g.fill();g.restore()}continue}
+const on=p.i==sel;dot(p,on?13:7,p.d.c,on?25:8);
+if(on||view=='Months and seasons'){g.fillStyle='#e8edff';g.font=`500 ${13*p.s}px Mukta,sans-serif`;g.textAlign='center';g.fillText(p.d.n,p.x,p.y-16*p.s)}}
+requestAnimationFrame(draw)}
+sky.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;sky.setPointerCapture(e.pointerId)};
+sky.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);ry+=dx*.008;rx=Math.max(-1.3,Math.min(1.3,rx+dy*.006));drag=[e.clientX,e.clientY]};
+sky.onpointerup=e=>{drag=null;if(moved>8)return;const b=sky.getBoundingClientRect();const p=pts.find(p=>Math.hypot(p.x-e.clientX+b.left,p.y-e.clientY+b.top)<18);if(p)pick(p.i)};
+sky.onpointercancel=()=>drag=null;
+show('Months and seasons');draw();
+$('#go').onclick=()=>{const c=$('#hole'),x=c.getContext('2d'),done=()=>{c.style.display='none';$('#intro').remove()};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return done();
+$('#go').disabled=true;c.style.display='block';const P=Array.from({length:700},()=>({a:Math.random()*TAU,r:Math.random(),h:Math.random()<.7?38:220}));let t0,gone;
+requestAnimationFrame(function f(t){t0??=t;const k=(t-t0)/3200,[w,h]=fit(c),m=Math.hypot(w,h)/2;
+if(k>=1)return c.remove();
+if(k>.75){if(!gone){gone=1;$('#intro').remove()}c.style.opacity=(1-k)*4}
+x.fillStyle='rgba(3,4,14,.25)';x.fillRect(0,0,w,h);
+for(const p of P){const ox=w/2+Math.cos(p.a)*p.r*m,oy=h/2+Math.sin(p.a)*p.r*m;p.a+=.01+.03*k/(p.r+.15);p.r-=.002+k*.014;if(p.r<.08)p.r=1;x.strokeStyle=`hsl(${p.h} 90% 65%)`;x.beginPath();x.moveTo(ox,oy);x.lineTo(w/2+Math.cos(p.a)*p.r*m,h/2+Math.sin(p.a)*p.r*m);x.stroke()}
+const r=20+Math.pow(k,4)*m;x.beginPath();x.arc(w/2,h/2,r,0,TAU);x.fillStyle='#000';x.shadowColor='#f2b84b';x.shadowBlur=40;x.fill();x.shadowBlur=0;requestAnimationFrame(f)})};
+</script></body></html>
