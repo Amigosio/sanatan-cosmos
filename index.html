@@ -39,14 +39,14 @@ table{border-collapse:collapse;margin:10px 0}td,th{border-bottom:1px solid #f2b8
 #statue button{position:absolute;width:30px;height:30px;margin:-15px;padding:0;border:2px solid #fff;background:#070b2499;font-size:13px}
 #statue button[aria-pressed=true]{background:var(--gold);animation:ripple 1.4s infinite}
 @keyframes ripple{from{box-shadow:0 0 0 0 #f2b84bee}to{box-shadow:0 0 0 24px #f2b84b00}}
-#part{position:sticky;top:75px;border-top:3px solid var(--gold);padding-top:12px}#list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-@media(max-width:750px){.nat{grid-template-columns:1fr}#part{position:static}}
+#part{border-top:3px solid var(--gold);padding-top:12px}#list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(max-width:750px){.nat{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#statue button{animation:none!important}}
 </style></head><body>
 <div id="intro"><img src="virat.jpg" alt="Vishnu's Virat Swaroop revealed to Arjuna"><button id="go">Let the journey begin</button></div>
 <canvas id="hole"></canvas>
 <audio id="theme" src="theme.mp3" preload="auto"></audio>
-<header><a href="#calendar">Vedic calendar</a><a href="#avatars">Vishnu Avatar</a><a href="#shiva">Shiv Ji</a></header>
+<header><a href="#calendar">Vedic calendar</a><a href="#avatars">Vishnu Avatar</a><a href="#shiva">The Nataraja</a></header>
 <main id="calendar">
 <h1>Kaal Chakra, the wheel of time</h1>
 <p>See how the Sun, Moon and stars make the Hindu calendar. Drag to turn the model, and tap a point to learn about it.</p>
@@ -63,8 +63,8 @@ table{border-collapse:collapse;margin:10px 0}td,th{border-bottom:1px solid #f2b8
 <section><h2>Why does Vishnu take different forms?</h2><p>In Bhagavad Gita 4.7–8, Krishna tells Arjuna:</p><p><i>Yada yada hi dharmasya glanir bhavati Bharata, abhyutthanam adharmasya tadatmanam srijamyaham.</i></p><p>Whenever Dharma declines and Adharma rises, I manifest myself to restore balance, protect the righteous and establish Dharma.</p><ul><li>When life needs preservation, Matsya.</li><li>When stability is needed, Kurma.</li><li>When the Earth needs restoration, Varaha.</li><li>When devotion needs protection, Narasimha.</li><li>When arrogance needs restraint, Vamana.</li><li>When power becomes oppressive, Parashurama.</li><li>When society needs righteous leadership, Rama.</li><li>When humanity needs spiritual wisdom, Krishna.</li><li>When compassion and liberation are emphasised, Buddha appears in some traditions.</li><li>When Dharma reaches its lowest point, Kalki is expected to restore balance.</li></ul><p>This is a philosophical reading, not a claim that each avatar has only one purpose.</p></section>
 <section><h2>Cycles of cosmic time</h2><p>Many Hindu traditions describe repeated cycles of creation, preservation and dissolution.</p><table><tr><th>Yuga</th><th>Traditional duration</th></tr><tr><td>Satya Yuga</td><td>1,728,000 years</td></tr><tr><td>Treta Yuga</td><td>1,296,000 years</td></tr><tr><td>Dvapara Yuga</td><td>864,000 years</td></tr><tr><td>Kali Yuga</td><td>432,000 years</td></tr><tr><td>One Chaturyuga</td><td>4,320,000 years</td></tr></table><p>By traditional chronology we are in Kali Yuga. A thousand Chaturyugas make one day of Brahma, a Kalpa of 4.32 billion years, and his night is equally long. These are scriptural timescales, not measured astronomical periods. Science estimates the universe’s age at about 13.8 billion years.</p></section>
 <section><h2>Is there a scientific connection?</h2><p>Some readers compare the order of the avatars (fish, tortoise, boar, man-lion, human) with the evolution of life. It is an interesting modern interpretation, but not scientific evidence, and the sequence does not match evolutionary history exactly.</p></section></main>
-<main id="shiva" hidden><h1>Nataraja, the cosmic dance</h1><p>Shiva as the king of dance. Tap a glowing number to learn what each part means.</p>
-<div class="nat"><div id="statue"><img src="img/nataraja.jpg" alt="Bronze statue of Shiva Nataraja inside a ring of flames"><canvas id="fire"></canvas><div id="shade"></div></div>
+<main id="shiva" hidden><h1>The Nataraja, the cosmic dance</h1><p>Shiva as the king of dance. Tap a glowing number to learn what each part means.</p>
+<div class="nat"><div id="statue"><img src="img/nataraja.jpg" onerror="this.onerror=null;this.src='nataraja.jpg'" alt="Bronze statue of Shiva Nataraja inside a ring of flames"><canvas id="fire"></canvas><div id="shade"></div></div>
 <div><div id="part" aria-live="polite"></div><div id="list"></div></div></div>
 <section><h2>The five cosmic acts</h2><p>A traditional Shaiva reading sees five acts in one dance: creation (the drum), preservation (the protecting hand), dissolution (the fire), concealment (the planted foot) and grace (the raised foot). The fierce form of Shiva’s dance is called Tandava, and the graceful Lasya is traditionally linked with Parvati.</p></section>
 <section><h2>Nataraja and science</h2><p>A Nataraja statue, a gift from India unveiled in 2004, stands at CERN, the particle physics laboratory near Geneva. The dance is often used as a metaphor for the constant creation and destruction of particles. It is a poetic parallel, not a scientific proof.</p></section></main>
